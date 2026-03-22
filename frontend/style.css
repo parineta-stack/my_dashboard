@@ -1,0 +1,107 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #fce4ec, #e3f2fd);
+}
+
+/* Layout */
+.main { display: flex; }
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background: #ff80ab;
+  color: white;
+  padding: 20px;
+  height: 100vh;
+}
+.sidebar h2 { text-align: center; }
+.sidebar button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border: none;
+  border-radius: 20px;
+  background: white;
+  color: #ff4081;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.sidebar button:hover { transform: scale(1.05); }
+
+/* Content */
+.content { flex: 1; padding: 20px; }
+h1 { text-align: center; }
+
+/* KPI Cards */
+.cards {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  width: 180px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  margin: 10px;
+  transition: 0.3s;
+}
+.card:hover { transform: translateY(-5px); }
+
+/* Filters */
+.filters {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.filters label { font-weight: bold; }
+.filters select, .filters input {
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+.filters button {
+  padding: 10px 15px;
+  border-radius: 15px;
+  border: none;
+  background: #ff80ab;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.filters button:hover { transform: scale(1.05); }
+
+/* Chart */
+.chart-box {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  width: 80%;
+  margin: auto;
+}
+
+/* Table styling */
+.data-section {
+  margin-top: 20px;
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td { padding: 10px; text-align: center; }
+th { background: #ff80ab; color: white; }
+tr:nth-child(even) { background: #f9f9f9; }

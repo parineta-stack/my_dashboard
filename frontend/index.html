@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- PapaParse for CSV -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.3.2/papaparse.min.js"></script>
+</head>
+<body>
+
+<div class="main">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>📊 Dashboard</h2>
+
+    <button onclick="setChartType('bar')">Bar Chart</button>
+    <button onclick="setChartType('line')">Line Chart</button>
+    <button onclick="setChartType('pie')">Pie Chart</button>
+    <button onclick="setChartType('doughnut')">Doughnut</button>
+
+    <hr>
+
+    <button onclick="loadMySQL()">Load MySQL</button>
+    <input type="file" id="csvFile" multiple>
+    <button onclick="exportData()">Export Data</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+
+    <h1 id="chartTitle">📊 Analytics Dashboard ✨</h1>
+
+    <!-- KPI Cards -->
+    <div class="cards">
+      <div class="card">
+        <h3>Total Sales</h3>
+        <p id="total">₹0</p>
+      </div>
+      <div class="card">
+        <h3>Number of Products</h3>
+        <p id="count">0</p>
+      </div>
+      <div class="card">
+        <h3>Maximum Sale</h3>
+        <p id="max">₹0</p>
+      </div>
+      <div class="card">
+        <h3>Minimum Sale</h3>
+        <p id="min">₹0</p>
+      </div>
+      <div class="card">
+        <h3>Average Sale</h3>
+        <p id="avg">₹0</p>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <h3>Filter Data</h3>
+      <label>Category:</label>
+      <select id="filterCategory"><option value="All">All</option></select>
+      <label>Region:</label>
+      <select id="filterRegion"><option value="All">All</option></select>
+      <label>From:</label>
+      <input type="date" id="filterFrom">
+      <label>To:</label>
+      <input type="date" id="filterTo">
+      <button onclick="applyFilters()">Apply Filters</button>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-box" style="height:300px;">
+      <canvas id="myChart"></canvas>
+    </div>
+
+    <!-- Data Table -->
+    <div class="data-section">
+      <h2>📄 Data Table</h2>
+      <table id="dataTable">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Region</th>
+            <th>Date</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
